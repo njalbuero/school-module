@@ -3,8 +3,10 @@ import {
   LEARNING_OUTCOMES,
   MODULE,
 } from '../content/module';
+import { FAQ_ITEMS } from '../content/faq';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AuthorCard } from '../components/content/AuthorCard';
+import { FaqAccordion } from '../components/content/FaqAccordion';
 import { Placeholder } from '../components/content/Placeholder';
 import { PageHero } from '../components/layout/PageHero';
 
@@ -48,6 +50,17 @@ export default function About() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="section-title">
+          Frequently Asked Questions (FAQs)
+        </h2>
+        <p className="section-lead">
+          Quick answers to common questions about starting and completing the
+          module.
+        </p>
+        <FaqAccordion items={FAQ_ITEMS} />
       </section>
 
       <section className="section" aria-labelledby="author-heading">
