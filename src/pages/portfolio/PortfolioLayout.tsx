@@ -131,7 +131,15 @@ export default function PortfolioLayout() {
             data-open={navOpen}
           >
             {NAV_ITEMS.map((item) => (
-              <Link className="pf-nav-link" to={item.href} key={item.href}>
+              <Link
+                className={`pf-nav-link${
+                  item.href === '/portfolio/guide'
+                    ? ' pf-nav-link-guide'
+                    : ''
+                }`}
+                to={item.href}
+                key={item.href}
+              >
                 {item.label}
               </Link>
             ))}
@@ -168,6 +176,7 @@ export default function PortfolioLayout() {
               Live module <ArrowUpRight />
             </a>
             <Link to="/portfolio#artifacts">Worksheets & artifacts</Link>
+            <Link to="/portfolio/guide">Teaching guide</Link>
             <Link to="/">Return to the learning module</Link>
           </div>
 

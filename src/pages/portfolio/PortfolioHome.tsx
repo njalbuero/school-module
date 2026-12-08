@@ -102,8 +102,12 @@ function PhaseBlock({ phase }: { phase: PortfolioPhase }) {
           </div>
 
           <aside className="pf-phase-aside">
-            <p className="pf-meta-label">Evidence base</p>
-            <p className="pf-evidence-text">{phase.evidence}</p>
+            {phase.evidence ? (
+              <>
+                <p className="pf-meta-label">Evidence base</p>
+                <p className="pf-evidence-text">{phase.evidence}</p>
+              </>
+            ) : null}
 
             {phase.artifactIds.length > 0 ? (
               <div className="pf-phase-artifacts">
@@ -213,6 +217,9 @@ export default function PortfolioHome() {
               <a className="pf-button pf-button-primary" href="#about">
                 Read the design story
               </a>
+              <Link className="pf-button pf-button-accent" to="/portfolio/guide">
+                Teaching guide <ArrowRight />
+              </Link>
               <a
                 className="pf-button pf-button-ghost"
                 href={LIVE_MODULE_URL}
@@ -242,13 +249,34 @@ export default function PortfolioHome() {
         </div>
       </header>
 
+      <section
+        className="pf-guide-banner"
+        aria-labelledby="guide-banner-title"
+      >
+        <div className="pf-guide-banner-inner">
+          <div className="pf-guide-banner-copy">
+            <p className="pf-guide-banner-kicker">For teachers</p>
+            <h2 className="pf-guide-banner-title" id="guide-banner-title">
+              Teaching this module? Start with the Teacher&rsquo;s
+              Implementation Guide.
+            </h2>
+            <p className="pf-guide-banner-lead">
+              A practical reference for preparation, facilitation, assessment,
+              and learner support.
+            </p>
+          </div>
+          <Link className="pf-button pf-button-primary" to="/portfolio/guide">
+            Open the teaching guide <ArrowRight />
+          </Link>
+        </div>
+      </section>
+
       <section className="pf-section" id="about" aria-labelledby="about-title">
         <SectionHead
           id="about-title"
           number="01"
           label="About the Author"
           title="A teacher and designer, still learning."
-          lead="I built this module for Grade 12 learners, and the process changed how I think about teaching online."
         />
 
         <div className="pf-about-grid">
@@ -293,7 +321,7 @@ export default function PortfolioHome() {
         />
 
         <div className="pf-project-copy">
-          <p className="pf-project-lead">{PORTFOLIO.projectSummary}</p>
+          <p>{PORTFOLIO.projectSummary}</p>
           <p>{PORTFOLIO.projectContext}</p>
           <p>{PORTFOLIO.projectPurpose}</p>
         </div>
@@ -322,14 +350,19 @@ export default function PortfolioHome() {
               ))}
             </ol>
 
-            <a
-              className="pf-text-link"
-              href={LIVE_MODULE_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open the live module <ArrowUpRight />
-            </a>
+            <div className="pf-resource-links">
+              <a
+                className="pf-text-link"
+                href={LIVE_MODULE_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open the live module <ArrowUpRight />
+              </a>
+              <Link className="pf-text-link" to="/portfolio/guide">
+                Teacher&apos;s implementation guide <ArrowRight />
+              </Link>
+            </div>
           </div>
 
           <figure className="pf-screenshot pf-screenshot-browser">
@@ -365,16 +398,20 @@ export default function PortfolioHome() {
         </div>
       </section>
 
-      <section className="pf-section" id="addie" aria-labelledby="addie-title">
+      <section
+        className="pf-section"
+        id="addierr"
+        aria-labelledby="addierr-title"
+      >
         <SectionHead
-          id="addie-title"
+          id="addierr-title"
           number="03"
-          label="ADDIE Documentation"
-          title="Five phases, one evolving design."
-          lead="The worksheets record the decisions. This section shows how those decisions connect — and where the pilot sent the design back for revision."
+          label="ADDIERR Documentation"
+          title="Seven phases, one evolving design."
+          lead="The worksheets record the decisions. This section shows how the seven phases connect — and how evaluation sent the design into revision and reflection."
         />
 
-        <nav className="pf-phase-index" aria-label="ADDIE phases">
+        <nav className="pf-phase-index" aria-label="ADDIERR phases">
           {PHASES.map((phase) => (
             <a href={`#phase-${phase.id}`} key={phase.id}>
               <span>{phase.number}</span>

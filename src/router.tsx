@@ -18,6 +18,7 @@ const PortfolioLayout = lazy(
   () => import('./pages/portfolio/PortfolioLayout'),
 );
 const PortfolioHome = lazy(() => import('./pages/portfolio/PortfolioHome'));
+const TeacherGuide = lazy(() => import('./pages/portfolio/TeacherGuide'));
 
 export const router = createBrowserRouter([
   {
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <PortfolioHome /> },
+      { path: 'guide', element: <TeacherGuide /> },
       { path: '*', element: <Navigate to="/portfolio" replace /> },
     ],
   },

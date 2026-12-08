@@ -200,4 +200,4 @@ export const ABOUT_PROJECT = `This online learning module was developed as a ter
 
 The course is facilitated by Dr. Romualdo A. Mabuan during the First Semester of Academic Year 2026–2027.
 
-This project demonstrates the application of instructional design principles, student-centered pedagogies, and educational technologies in developing an accessible, engaging, and meaningful online learning experience. It reflects the integration of the ADDIE instructional design framework, emphasizing systematic analysis, design, development, implementation, evaluation, revision, and reflection to support effective online teaching and learning.`;
+This project demonstrates the application of instructional design principles, student-centered pedagogies, and educational technologies in developing an accessible, engaging, and meaningful online learning experience. It reflects the integration of the ADDIERR instructional design framework, emphasizing systematic analysis, design, development, implementation, evaluation, revision, and reflection to support effective online teaching and learning.`;

@@ -3,7 +3,9 @@ export type PhaseId =
   | 'design'
   | 'develop'
   | 'implement'
-  | 'evaluate';
+  | 'evaluate'
+  | 'revision'
+  | 'reflection';
 
 export type ArtifactId =
   | 'fa1'
@@ -63,7 +65,7 @@ export const PORTFOLIO = {
   projectContext:
     'The course is facilitated by Dr. Romualdo A. Mabuan during the First Semester of Academic Year 2026–2027.',
   projectPurpose:
-    'This project demonstrates the application of instructional design principles, student-centered pedagogies, and educational technologies in developing an accessible, engaging, and meaningful online learning experience. It reflects the integration of the ADDIE instructional design framework, emphasizing systematic analysis, design, development, implementation, evaluation, revision, and reflection to support effective online teaching and learning.',
+    'This project demonstrates the application of instructional design principles, student-centered pedagogies, and educational technologies in developing an accessible, engaging, and meaningful online learning experience. It reflects the integration of the ADDIERR instructional design framework, emphasizing systematic analysis, design, development, implementation, evaluation, revision, and reflection to support effective online teaching and learning.',
   moduleAbout:
     'This self-learning module introduces the functions and significance of education in society, then asks learners to apply and evaluate them. Across three lessons, learners read, apply, and evaluate the concepts before building an evidence-based reflection.',
 } as const;
@@ -274,6 +276,59 @@ export const PHASES: PortfolioPhase[] = [
     quoteSource: 'Pilot participant · translated from Filipino',
     artifactIds: [],
   },
+  {
+    id: 'revision',
+    number: '06',
+    name: 'Revision',
+    title: 'Let the evidence change the design.',
+    summary:
+      'Evaluation surfaced a specific problem: the continuous reading felt overwhelming on a phone. The revision segmented the longest sections, reorganized the flow, and added data privacy and netiquette guidance before the discussion. The aim was to reduce unnecessary load without reducing the thinking.',
+    decisions: [
+      {
+        title: 'Segment the reading.',
+        body: 'Broke lessons and activities into shorter sections, added descriptive subheadings, and kept an in-page contents list.',
+      },
+      {
+        title: 'Clarify the path.',
+        body: 'Reorganized the flow around one topic at a time, with section navigation and clearer next-step cues.',
+      },
+      {
+        title: 'Protect learners.',
+        body: 'Added data privacy reminders and netiquette guidance before the Padlet activity.',
+      },
+    ],
+    evidence: '',
+    quote: 'Reduce unnecessary load without reducing the thinking.',
+    quoteSource: 'Evidence-Based Redesign',
+    artifactIds: [],
+  },
+  {
+    id: 'reflection',
+    number: '07',
+    name: 'Reflection',
+    title: 'What I am taking forward.',
+    summary:
+      'Reflection closes the cycle by asking what the process revealed about my own practice. The module should put students first, keep the cognitive demand intact, and design for the barriers learners actually face. The next iteration begins with the same questions.',
+    decisions: [
+      {
+        title: 'Students first.',
+        body: "Start with the learner's context, not the content I want to cover.",
+      },
+      {
+        title: 'Keep the rigor.',
+        body: 'Accessibility is not the same as making learning easier than it needs to be.',
+      },
+      {
+        title: 'Design for the barriers.',
+        body: 'A good design acknowledges constraints and still helps learners grow.',
+      },
+    ],
+    evidence: '',
+    quote:
+      'An effective module design recognizes that there are barriers but is still willing to help students grow and learn.',
+    quoteSource: 'Professional Reflection',
+    artifactIds: [],
+  },
 ];
 
 export const ARTIFACTS: PortfolioArtifact[] = [
@@ -421,12 +476,219 @@ export const REFLECTION_PRINCIPLES = [
   },
 ] as const;
 
+export type GuideStep = {
+  title: string;
+  body: string;
+  bullets?: string[];
+};
+
+export type GuideBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'list'; ordered?: boolean; items: string[] }
+  | { type: 'steps'; items: GuideStep[] };
+
+export type GuideSection = {
+  id: string;
+  number: string;
+  title: string;
+  blocks: GuideBlock[];
+};
+
+export const TEACHER_GUIDE = {
+  title: "Teacher's Implementation Guide",
+  moduleTitle: 'Functions and Importance of Education in Society',
+  description:
+    'A practical guide for preparing, facilitating, monitoring, and assessing the online learning module.',
+  sections: [
+    {
+      id: 'overview',
+      number: 'I',
+      title: 'Overview',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'This guide provides instructions for teachers implementing the online learning module entitled Functions and Importance of Education in Society. It outlines the recommended procedures for preparing, facilitating, monitoring, and assessing students throughout the learning experience.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The module is designed for Grade 12 students and supports flexible, self-paced learning through accessible online activities, discussions, and reflection.',
+        },
+      ],
+    },
+    {
+      id: 'learning-objectives',
+      number: 'II',
+      title: 'Learning Objectives',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'At the end of the module, students should be able to:',
+        },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Explain the different functions of education in society.',
+            'Describe the importance of education in shaping individuals and communities.',
+            'Relate the functions of education to relevant social issues in Philippine society.',
+            'Express informed perspectives on the role of education in addressing societal challenges.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'preparation',
+      number: 'III',
+      title: 'Preparation Before Implementation',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Before assigning the module, teachers should:',
+        },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Review the entire learning module, including its learning materials, activities, assessments, and discussion questions.',
+            'Ensure that students can access the module using their available devices.',
+            'Provide students with the module link and explain how to navigate its sections.',
+            'Inform students about the expected completion period and submission deadlines.',
+            'Prepare a class roster for monitoring student participation and completion.',
+            'Identify students who may need additional assistance due to limited internet access or unfamiliarity with online learning tools.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'implementation',
+      number: 'IV',
+      title: 'Implementation Procedures',
+      blocks: [
+        {
+          type: 'steps',
+          items: [
+            {
+              title: 'Orientation',
+              body: 'Introduce the module and explain its objectives, activities, and expected outputs. Demonstrate how students can navigate the module and submit their responses.',
+            },
+            {
+              title: 'Pre-Assessment',
+              body: 'Ask students to complete the pre-assessment before proceeding to the lesson. Use the results to identify their prior knowledge and possible learning gaps. The pre-assessment is intended to guide instruction rather than serve as a major graded assessment.',
+            },
+            {
+              title: 'Lesson Proper',
+              body: 'Allow students to work through the learning materials at their own pace within the prescribed schedule. Encourage them to read the discussions carefully and relate the concepts to real-life situations.',
+            },
+            {
+              title: 'Asynchronous Discussion',
+              body: 'Facilitate the asynchronous discussion by providing the discussion instructions and guide questions.',
+              bullets: [
+                'Allow seven days for students to submit their initial responses.',
+                'Provide another seven days for peer feedback.',
+                'Ensure that each student completes feedback for one assigned classmate and one randomly selected classmate.',
+                'Monitor participation and provide reminders before deadlines.',
+                "Review students' responses and facilitate further discussion when necessary.",
+              ],
+            },
+            {
+              title: 'Reflection and Consolidation',
+              body: 'Ask students to complete the reflection activity to demonstrate their understanding of the lesson. Review their responses to identify misconceptions and areas that require further clarification.',
+            },
+            {
+              title: 'Teacher Synthesis',
+              body: "After the discussion period, review the students' contributions and identify recurring ideas, different perspectives, and important insights. If an AI-assisted synthesis feature is available, use its output as a preliminary reference. Review and revise the generated synthesis before sharing it with students.",
+            },
+            {
+              title: 'Post-Assessment',
+              body: 'Administer the post-assessment to determine whether students have achieved the intended learning objectives. Compare the results with the pre-assessment to identify improvements in understanding.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'assessment',
+      number: 'V',
+      title: 'Assessment and Monitoring',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Teachers should monitor student progress using the following:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Pre-assessment and post-assessment results',
+            'Completion of learning activities',
+            'Quality and relevance of initial discussion responses',
+            'Completion and thoughtfulness of assigned and random peer feedback',
+            'Reflection responses',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: "Feedback should focus on students' understanding, critical thinking, participation, and ability to connect concepts to real-world situations.",
+        },
+      ],
+    },
+    {
+      id: 'learner-support',
+      number: 'VI',
+      title: 'Learner Support and Accessibility',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'To accommodate different learning needs and access conditions, teachers are encouraged to:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Provide clear and concise instructions before each activity.',
+            'Allow reasonable flexibility for students experiencing connectivity issues.',
+            'Give students opportunities to ask questions or request clarification.',
+            'Provide alternative arrangements when students cannot access the module consistently.',
+            'Encourage students to complete activities using available devices, including smartphones.',
+            'Avoid requiring unnecessary downloads or high-bandwidth resources.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'evaluation',
+      number: 'VII',
+      title: 'Post-Implementation Evaluation',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'After implementation, teachers should evaluate the effectiveness of the module by considering:',
+        },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Whether students achieved the intended learning objectives.',
+            'Whether the activities encouraged meaningful participation and reflection.',
+            'Whether the module was accessible and easy to navigate.',
+            'What difficulties students encountered during implementation.',
+            'What improvements could be made to the learning materials and activities.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'The findings may be used to improve future implementation and enhance the overall learning experience.',
+        },
+      ],
+    },
+  ] satisfies GuideSection[],
+};
+
 export const NAV_ITEMS = [
   { label: 'About', href: '/portfolio#about' },
   { label: 'Project', href: '/portfolio#project' },
-  { label: 'ADDIE', href: '/portfolio#addie' },
+  { label: 'ADDIERR', href: '/portfolio#addierr' },
   { label: 'Artifacts', href: '/portfolio#artifacts' },
   { label: 'Pilot', href: '/portfolio#pilot' },
   { label: 'Redesign', href: '/portfolio#redesign' },
+  { label: 'Guide', href: '/portfolio/guide' },
   { label: 'Reflection', href: '/portfolio#reflection' },
 ] as const;

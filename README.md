@@ -69,6 +69,7 @@ reqs/               Source documents
 | `/lesson/1` … `/lesson/3` | Lesson readings and activities |
 | `/wrap-up` | Reflection, self-assessment, and module feedback |
 | `/portfolio` | Instructional design portfolio |
+| `/portfolio/guide` | Teacher’s Implementation Guide for the module |
 
 Only Home, About and Module are in the header navigation. Module sections live
 on the Module page, and every section can be opened at any time.
@@ -77,7 +78,7 @@ on the Module page, and every section can be opened at any time.
 
 `/portfolio` is a separate editorial portfolio with its own header, footer, and
 black/white/grayscale visual system. It documents the seven required sections:
-About the Author, About This Project, the five ADDIE phases, worksheets and
+About the Author, About This Project, the seven ADDIERR phases, worksheets and
 artifacts, pilot evidence, redesign documentation, and professional reflection.
 
 The portfolio is linked from the module footer and is not part of the learner
