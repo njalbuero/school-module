@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ARTIFACTS,
@@ -12,7 +13,10 @@ import {
   REFLECTION_PARAGRAPHS,
   REFLECTION_PRINCIPLES,
 } from '../../content/portfolio';
-import type { PortfolioPhase } from '../../content/portfolio';
+import type {
+  PortfolioArtifact,
+  PortfolioPhase,
+} from '../../content/portfolio';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 function ArrowUpRight() {
@@ -76,6 +80,83 @@ function SectionHead({
       </div>
       {lead ? <p className="pf-section-lead">{lead}</p> : null}
     </div>
+  );
+}
+
+function ArtifactCard({
+  artifact,
+  open,
+  onToggle,
+}: {
+  artifact: PortfolioArtifact;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const panelId = `artifact-panel-${artifact.id}`;
+  const triggerId = `artifact-trigger-${artifact.id}`;
+
+  return (
+    <article className={`pf-pdf-card${open ? ' is-open' : ''}`}>
+      <h3 className="pf-pdf-heading">
+        <button
+          type="button"
+          id={triggerId}
+          className="pf-pdf-trigger"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={`${artifact.title}: ${open ? 'hide' : 'view'} PDF`}
+          onClick={onToggle}
+        >
+          <span className="pf-pdf-heading-inner">
+            <span className="pf-pdf-number" aria-hidden="true">
+              {artifact.number}
+            </span>
+            <span className="pf-pdf-title-group">
+              <span className="pf-pdf-title">{artifact.title}</span>
+              <span className="pf-meta-label">
+                {artifact.phase} · {artifact.pages}
+              </span>
+            </span>
+          </span>
+          <span className="pf-pdf-toggle" aria-hidden="true">
+            <span className="pf-pdf-toggle-text">
+              {open ? 'Hide PDF' : 'View PDF'}
+            </span>
+            <span className="pf-pdf-plus">+</span>
+          </span>
+        </button>
+      </h3>
+
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={triggerId}
+        className="pf-pdf-panel"
+        hidden={!open}
+      >
+        {open ? (
+          <>
+            <div className="pf-pdf-panel-head">
+              <a
+                className="pf-text-link"
+                href={artifact.file}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open in new tab <ArrowUpRight />
+              </a>
+            </div>
+            <div className="pf-pdf-frame">
+              <iframe
+                src={`${artifact.file}#view=FitH`}
+                title={`${artifact.title} PDF`}
+                loading="lazy"
+              />
+            </div>
+          </>
+        ) : null}
+      </div>
+    </article>
   );
 }
 
@@ -184,6 +265,8 @@ function ConversationDetails({
 }
 
 export default function PortfolioHome() {
+  const [openArtifact, setOpenArtifact] = useState<string | null>(null);
+
   usePageMeta({
     title: 'Instructional Design Portfolio',
     description:
@@ -317,7 +400,6 @@ export default function PortfolioHome() {
           number="02"
           label="About This Project"
           title="A module built around a real learning problem."
-          lead="The project was a terminal course requirement, but the design problem was practical: how do you move learners beyond recall in a low-bandwidth online course?"
         />
 
         <div className="pf-project-copy">
@@ -437,40 +519,21 @@ export default function PortfolioHome() {
           number="04"
           label="Worksheets & Artifacts"
           title="The working documents behind the decisions."
-          lead="The seven FA worksheets, embedded as PDFs. Open any worksheet in a new tab if you prefer your browser’s own PDF viewer."
+          lead="The FA worksheets, embedded as PDFs. Select a worksheet to open it here, or open it in a new tab if you prefer your browser’s own PDF viewer."
         />
 
         <div className="pf-pdf-list">
           {ARTIFACTS.map((artifact) => (
-            <article className="pf-pdf-card" key={artifact.id}>
-              <div className="pf-pdf-head">
-                <div className="pf-pdf-heading">
-                  <span className="pf-pdf-number">{artifact.number}</span>
-                  <div>
-                    <h3>{artifact.title}</h3>
-                    <p className="pf-meta-label">
-                      {artifact.phase} · {artifact.pages}
-                    </p>
-                  </div>
-                </div>
-                <a
-                  className="pf-text-link"
-                  href={artifact.file}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open in new tab <ArrowUpRight />
-                </a>
-              </div>
-
-              <div className="pf-pdf-frame">
-                <iframe
-                  src={`${artifact.file}#view=FitH`}
-                  title={`${artifact.title} PDF`}
-                  loading="lazy"
-                />
-              </div>
-            </article>
+            <ArtifactCard
+              artifact={artifact}
+              key={artifact.id}
+              open={openArtifact === artifact.id}
+              onToggle={() =>
+                setOpenArtifact((current) =>
+                  current === artifact.id ? null : artifact.id,
+                )
+              }
+            />
           ))}
         </div>
       </section>
@@ -480,8 +543,8 @@ export default function PortfolioHome() {
           id="pilot-title"
           number="05"
           label="Pilot Implementation & Evaluation"
-          title="A small pilot, read carefully."
-          lead="The pilot was not a controlled study. It was a real attempt to put the module in front of people and listen for the places where the design failed."
+          title="A small pilot population"
+          lead="The pilot was not a controlled study. It was a real attempt to put the module in front of learners and listen for the places where the design failed."
         />
 
         <div className="pf-form-evidence">

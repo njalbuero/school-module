@@ -1000,20 +1000,35 @@
 }
 
 .pf-pdf-card {
-  padding: 1.5rem 0 2rem;
   border-bottom: 1px solid var(--pf-line);
 }
 
-.pf-pdf-head {
+.pf-pdf-heading {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.pf-pdf-trigger {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 1.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--pf-ink);
+  text-align: left;
+  cursor: pointer;
 }
 
-.pf-pdf-heading {
+.pf-pdf-trigger:hover .pf-pdf-title {
+  color: var(--pf-blue);
+}
+
+.pf-pdf-heading-inner {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
@@ -1028,20 +1043,71 @@
   line-height: 0.9;
 }
 
-.pf-pdf-heading h3 {
-  margin: 0 0 0.35rem;
+.pf-pdf-title-group {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.pf-pdf-title {
   font-family: var(--pf-serif);
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 400;
   line-height: 1.05;
 }
 
-.pf-pdf-heading .pf-meta-label {
+.pf-pdf-title-group .pf-meta-label {
   margin: 0;
 }
 
-.pf-pdf-head > .pf-text-link {
+.pf-pdf-toggle {
+  display: flex;
   flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.2rem;
+  color: var(--pf-muted);
+}
+
+.pf-pdf-toggle-text {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pf-pdf-plus {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 50%;
+  color: var(--pf-blue);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease;
+}
+
+.pf-pdf-trigger:hover .pf-pdf-plus {
+  border-color: var(--pf-blue);
+}
+
+.pf-pdf-card.is-open .pf-pdf-plus {
+  transform: rotate(45deg);
+}
+
+.pf-pdf-panel {
+  padding-bottom: 1.75rem;
+}
+
+.pf-pdf-panel-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
 }
 
 .pf-pdf-frame {
@@ -1922,8 +1988,8 @@
     max-width: 40rem;
   }
 
-  .pf-pdf-head {
-    flex-direction: column;
+  .pf-pdf-trigger {
+    align-items: flex-start;
   }
 
   .pf-before-after {
@@ -2137,7 +2203,7 @@
     gap: 0.25rem;
   }
 
-  .pf-pdf-heading {
+  .pf-pdf-heading-inner {
     gap: 0.75rem;
   }
 

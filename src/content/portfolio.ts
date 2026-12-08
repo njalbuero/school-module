@@ -14,14 +14,22 @@ export type ArtifactId =
   | 'fa4'
   | 'fa5'
   | 'fa6'
-  | 'fa7';
+  | 'fa7'
+  | 'fa8';
 
 export type PortfolioArtifact = {
   id: ArtifactId;
   number: string;
   title: string;
   shortTitle: string;
-  phase: 'Analyze' | 'Design' | 'Develop';
+  phase:
+    | 'Analyze'
+    | 'Design'
+    | 'Develop'
+    | 'Implement'
+    | 'Evaluate'
+    | 'Revision'
+    | 'Reflection';
   pages: string;
   file: string;
   summary: string;
@@ -225,7 +233,7 @@ export const PHASES: PortfolioPhase[] = [
     id: 'implement',
     number: '04',
     name: 'Implement',
-    title: 'Put the design in front of people.',
+    title: 'Put the design in front of learners.',
     summary:
       'The module was shared with pilot respondents for feedback on clarity, activities, and confidence. I also invited follow-up conversation and peer review. The feedback was small-scale and self-reported, but specific enough to reveal where the experience broke down and what learners noticed.',
     decisions: [
@@ -243,8 +251,8 @@ export const PHASES: PortfolioPhase[] = [
       },
     ],
     evidence:
-      'Google Form feedback with seven responses, follow-up conversations, and peer review.',
-    quote: '7 responses',
+      'Google Form feedback with responses, follow-up conversations, and peer review.',
+    quote: 'responses',
     quoteSource: 'Module Feedback form',
     artifactIds: [],
   },
