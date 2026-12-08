@@ -252,8 +252,8 @@ export const PHASES: PortfolioPhase[] = [
     ],
     evidence:
       'Google Form feedback with responses, follow-up conversations, and peer review.',
-    quote: 'responses',
-    quoteSource: 'Module Feedback form',
+    quote: '',
+    quoteSource: '',
     artifactIds: [],
   },
   {
@@ -699,4 +699,5 @@ export const NAV_ITEMS = [
   { label: 'Redesign', href: '/portfolio#redesign' },
   { label: 'Guide', href: '/portfolio/guide' },
   { label: 'Reflection', href: '/portfolio#reflection' },
+  { label: 'References', href: '/portfolio#references' },
 ] as const;

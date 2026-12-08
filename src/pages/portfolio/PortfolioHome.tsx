@@ -17,6 +17,7 @@ import type {
   PortfolioArtifact,
   PortfolioPhase,
 } from '../../content/portfolio';
+import { REFERENCES } from '../../content/references';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 function ArrowUpRight() {
@@ -216,10 +217,12 @@ function PhaseBlock({ phase }: { phase: PortfolioPhase }) {
               </div>
             ) : null}
 
-            <blockquote className="pf-phase-quote">
-              <p>“{phase.quote}”</p>
-              <cite>{phase.quoteSource}</cite>
-            </blockquote>
+            {phase.quote ? (
+              <blockquote className="pf-phase-quote">
+                <p>“{phase.quote}”</p>
+                <cite>{phase.quoteSource}</cite>
+              </blockquote>
+            ) : null}
           </aside>
         </div>
       </div>
@@ -738,6 +741,120 @@ export default function PortfolioHome() {
               reflection tasks.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="pf-section pf-references"
+        id="references"
+        aria-labelledby="references-title"
+      >
+        <SectionHead
+          id="references-title"
+          number="08"
+          label="References & Attribution"
+          title="Sources, credits, and permissions."
+          lead="The sources used throughout the module, plus the credits and permissions behind the portfolio’s images, documents, and tools."
+        />
+
+        <div className="pf-references-grid">
+          <section aria-labelledby="pf-books-title">
+            <h3 className="pf-subheading" id="pf-books-title">
+              Book
+            </h3>
+            <ul className="pf-reference-list">
+              {REFERENCES.books.map((reference) => (
+                <li
+                  className="pf-reference-item"
+                  key={`${reference.title}${reference.publication}`}
+                >
+                  {reference.authors} <em>{reference.title}</em>{' '}
+                  {reference.publication}
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="pf-subheading" id="pf-eresources-title">
+              E-resources
+            </h3>
+            <ul className="pf-reference-list">
+              {REFERENCES.eResources.map((reference) => (
+                <li className="pf-reference-item" key={reference.title}>
+                  “{reference.title}”{' '}
+                  {reference.site ? `${reference.site} ` : ''}
+                  {reference.date}
+                  {reference.url ? (
+                    <>
+                      {' '}
+                      <a
+                        href={reference.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {reference.url}
+                      </a>
+                    </>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <aside
+            className="pf-attribution"
+            aria-labelledby="pf-attribution-title"
+          >
+            <h3 className="pf-subheading" id="pf-attribution-title">
+              Attribution
+            </h3>
+            <dl className="pf-attribution-list">
+              <div>
+                <dt>Author portrait & module screenshots</dt>
+                <dd>Andrea Gabrielle Tenorio.</dd>
+              </div>
+              <div>
+                <dt>Worksheets & artifacts</dt>
+                <dd>Created by Andrea Gabrielle Tenorio for EDU0104.</dd>
+              </div>
+              <div>
+                <dt>Pilot screenshots & quotations</dt>
+                <dd>
+                  Shared with the knowledge of the participants. Names and
+                  personally identifiable information are masked. The Filipino
+                  quotation is translated by the author.
+                </dd>
+              </div>
+              <div>
+                <dt>Typography</dt>
+                <dd>
+                  Inter and Instrument Serif, served through Fontsource under
+                  the SIL Open Font License.
+                </dd>
+              </div>
+              <div>
+                <dt>Icons</dt>
+                <dd>Inline SVG drawn for this portfolio.</dd>
+              </div>
+              <div>
+                <dt>Built with</dt>
+                <dd>
+                  React, Vite, and React Router, used under their respective
+                  open-source licenses.
+                </dd>
+              </div>
+              <div>
+                <dt>Embedded tools</dt>
+                <dd>
+                  Google Forms and Padlet are used in the module under their own
+                  terms and privacy policies.
+                </dd>
+              </div>
+            </dl>
+            <p className="pf-attribution-note">
+              The same source list appears on the module’s{' '}
+              <Link to="/references">References page</Link>.
+            </p>
+          </aside>
         </div>
       </section>
     </div>

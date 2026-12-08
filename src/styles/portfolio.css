@@ -1474,6 +1474,111 @@
   line-height: 1.7;
 }
 
+/* References & attribution */
+
+.pf-references-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.pf-reference-list {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-reference-list:last-child {
+  margin-bottom: 0;
+}
+
+.pf-reference-item {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--pf-line);
+  color: var(--pf-muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.pf-reference-item em {
+  font-style: italic;
+}
+
+.pf-reference-item a {
+  color: var(--pf-blue) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.pf-reference-item a:hover {
+  text-decoration: none;
+}
+
+.pf-attribution {
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--pf-ink);
+}
+
+.pf-attribution-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.pf-attribution-list div {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--pf-line);
+}
+
+.pf-attribution-list div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pf-attribution-list dt {
+  margin-bottom: 0.3rem;
+  color: var(--pf-ink);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.pf-attribution-list dd {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.pf-attribution-note {
+  margin: 1.25rem 0 0;
+  color: var(--pf-muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.pf-attribution-note a {
+  color: var(--pf-blue) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.pf-attribution-note a:hover {
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .pf-references-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
 /* Teaching guide callout */
 
 .pf-guide-banner {
@@ -1915,6 +2020,12 @@
 
   .pf-nav-link + .pf-nav-link {
     margin-left: 1.15rem;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1199px) {
+  .pf-nav-link + .pf-nav-link {
+    margin-left: 0.8rem;
   }
 }
 

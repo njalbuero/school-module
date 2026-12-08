@@ -177,6 +177,7 @@ export default function PortfolioLayout() {
             </a>
             <Link to="/portfolio#artifacts">Worksheets & artifacts</Link>
             <Link to="/portfolio/guide">Teaching guide</Link>
+            <Link to="/portfolio#references">References & attribution</Link>
             <Link to="/">Return to the learning module</Link>
           </div>
 
