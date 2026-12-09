@@ -316,26 +316,27 @@ export const PHASES: PortfolioPhase[] = [
     name: 'Reflection',
     title: 'What I am taking forward.',
     summary:
-      'Reflection closes the cycle by asking what the process revealed about my own practice. The module should put students first, keep the cognitive demand intact, and design for the barriers learners actually face. The next iteration begins with the same questions.',
+      'Reflection closes the cycle after Revision. Worksheet 08 maps the module across all seven phases — Analyze, Design, Develop, Implement, Evaluate, Revision, and Reflection — and asks what the process revealed about my practice. The module should put students first, keep the cognitive demand intact, and design for the barriers learners actually face. The next iteration begins with the same questions.',
     decisions: [
       {
-        title: 'Students first.',
-        body: "Start with the learner's context, not the content I want to cover.",
+        title: 'WHAT? Experience',
+        body: 'I analyzed my learners and their context, designed and developed the online module, then revised it using the feedback I received. Worksheet 08 traces that work across the full ADDIERR cycle.',
       },
       {
-        title: 'Keep the rigor.',
-        body: 'Accessibility is not the same as making learning easier than it needs to be.',
+        title: 'SO WHAT? Analysis',
+        body: "An instructional designer should always consider learners' needs, match technology to the intended learning outcomes, and never over-simplify a lesson to the point that the learning itself is diminished.",
       },
       {
-        title: 'Design for the barriers.',
-        body: 'A good design acknowledges constraints and still helps learners grow.',
+        title: 'NOW WHAT? Future action',
+        body: "In future designs, I will begin with students' context and choose technology that helps them achieve the ILOs — the same learner-first question that opened the Analyze phase.",
       },
     ],
-    evidence: '',
+    evidence:
+      'Worksheet 08 · ADDIERR Mapping & Critical Reflection; Rolfe, Freshwater, & Jasper (2001) reflective cycle.',
     quote:
       'An effective module design recognizes that there are barriers but is still willing to help students grow and learn.',
-    quoteSource: 'Professional Reflection',
-    artifactIds: [],
+    quoteSource: 'Worksheet 08 · Critical Reflective Essay',
+    artifactIds: ['fa8'],
   },
 ];
 
@@ -430,6 +431,19 @@ export const ARTIFACTS: PortfolioArtifact[] = [
       'The authentic task, success criteria, rubric, feedback cycle, and the data privacy revision that followed peer review.',
     excerpt:
       'The task directly assesses the ability to compare perspectives about education in relation to a real Philippine social issue.',
+  },
+  {
+    id: 'fa8',
+    number: '08',
+    title: 'ADDIERR MAPPING & CRITICAL REFLECTION',
+    shortTitle: 'ADDIERR MAPPING',
+    phase: 'Reflection',
+    pages: '24 pages',
+    file: '/pdf/fa8.pdf',
+    summary:
+      'The capstone audit: maps the module across Analyze, Design, Develop, Implement, Evaluate, Revision, and Reflection, then traces each outcome from identified gap to revision in a critical reflective essay.',
+    excerpt:
+      'An instructional designer should always consider the learners’ needs, match the technological tools to the intended learning outcomes, and must not over-simplify the lesson.',
   },
 ];
 
